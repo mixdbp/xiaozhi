@@ -1,0 +1,8 @@
+Lily Xiaozhi Android v0.2
+- OTA provisioning: implemented
+- 6-digit activation dialog: implemented
+- WebSocket handshake/session: implemented
+- PCM mic -> 60ms Opus -> WS: implemented
+- WS Opus -> PCM speaker: implemented
+- STT/TTS transcript UI: implemented
+- Full APK compilation: not executed in this environment (Flutter/Android SDK unavailable)
