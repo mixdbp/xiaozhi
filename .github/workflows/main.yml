@@ -27,6 +27,13 @@ jobs:
       - name: Get dependencies
         run: flutter pub get
 
+      - name: Fix Android minSdk
+        run: |
+          sed -i 's/minSdk = 19/minSdk = 21/g' android/app/build.gradle.kts
+          sed -i 's/minSdk = 19/minSdk = 21/g' android/app/build.gradle 2>/dev/null || true
+          sed -i 's/minSdkVersion 19/minSdkVersion 21/g' android/app/build.gradle 2>/dev/null || true
+          echo "Android minSdk fixed to 21"
+
       - name: Build Lily APK
         run: flutter build apk --release --android-skip-build-dependency-validation
 
