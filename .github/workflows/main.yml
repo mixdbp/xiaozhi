@@ -31,8 +31,12 @@ jobs:
         run: |
           echo "" >> android/gradle.properties
           echo "android.ndk.suppressMinSdkVersionError=21" >> android/gradle.properties
-          echo "===== gradle.properties ====="
-          cat android/gradle.properties
+
+          sed -i 's/com.android.application") version "8\.7\.3"/com.android.application") version "8.9.1"/g' android/settings.gradle.kts || true
+          sed -i "s/id 'com.android.application' version '8\.7\.3'/id 'com.android.application' version '8.9.1'/g" android/settings.gradle || true
+
+          echo "===== Android Gradle Plugin ====="
+          grep -R "com.android.application" android/settings.gradle* || true
 
       - name: Build Lily APK
         run: flutter build apk --release --android-skip-build-dependency-validation
